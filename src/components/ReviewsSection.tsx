@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Star, CheckCircle, ExternalLink, MessageSquare, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Star, CheckCircle, ExternalLink, MessageSquare } from 'lucide-react';
 
 interface Review {
   id: string;
@@ -90,9 +90,8 @@ const REVIEWS_DATA: Review[] = [
   },
 ];
 
-// Google Maps place review & search URLs pointing directly to verified profile
-const GOOGLE_MAPS_SEARCH_URL = 'https://maps.app.goo.gl/x1gic12uMWh2KBsg9';
-const GOOGLE_WRITE_REVIEW_URL = 'https://maps.app.goo.gl/x1gic12uMWh2KBsg9';
+const GOOGLE_MAPS_SEARCH_URL = 'https://www.google.com/search?kgmid=/g/11zbfpwv33&q=Vallabh+Dental+Care';
+const GOOGLE_WRITE_REVIEW_URL = 'https://www.google.com/search?kgmid=/g/11zbfpwv33&q=Vallabh+Dental+Care#lrd=0x0:0x0,3';
 
 export default function ReviewsSection() {
   const [filter, setFilter] = useState<'all' | 'rct' | 'extraction' | 'cleaning'>('all');
@@ -106,30 +105,30 @@ export default function ReviewsSection() {
   });
 
   return (
-    <section id="reviews" className="py-24 bg-white scroll-mt-20 border-t border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" className="py-12 sm:py-24 bg-white scroll-mt-20 border-t border-slate-100">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         {/* Header & Google Trust Badge */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 text-xs sm:text-sm font-semibold mb-4 border border-amber-200/70">
-              <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs sm:text-sm font-semibold mb-3 sm:mb-4 border border-amber-200/70">
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
               Verified Patient Experiences
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-              Loved by Patients Across <br />
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2 sm:mb-4 leading-tight">
+              Loved by Patients Across <br className="hidden sm:inline" />
               <span className="text-blue-600">Gomti Nagar & Khargapur</span>
             </h2>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              Read real, unbiased feedback from patients who experienced our gentle, pain-free dental care and gold-standard hygiene firsthand.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Read real, unbiased feedback from patients who experienced our gentle, pain-free dental care and gold-standard sterilization firsthand.
             </p>
           </div>
 
           {/* Google Summary Score Card */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6 shadow-sm shrink-0">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-7 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 shadow-sm shrink-0">
             {/* Google G Logo & Rating */}
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-white rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center shrink-0">
-                <svg className="w-7 h-7" viewBox="0 0 24 24">
+            <div className="flex items-center gap-3.5 w-full sm:w-auto">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 flex items-center justify-center shrink-0">
+                <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -149,15 +148,15 @@ export default function ReviewsSection() {
                 </svg>
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-3xl font-extrabold text-slate-900">5.0</span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">5.0</span>
                   <div className="flex text-amber-400">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />
+                      <Star key={i} className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-400" />
                     ))}
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                <p className="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
                   16 Verified Google Reviews
                 </p>
               </div>
@@ -169,7 +168,7 @@ export default function ReviewsSection() {
               href={GOOGLE_WRITE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl transition-all shadow-sm hover:shadow"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl transition-all shadow-sm"
             >
               <MessageSquare className="w-4 h-4 text-blue-600" />
               Write a Review
@@ -178,11 +177,10 @@ export default function ReviewsSection() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 text-xs sm:text-sm no-scrollbar">
-          <span className="text-slate-400 font-medium mr-2 shrink-0">Filter by treatment:</span>
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 text-xs sm:text-sm scrollbar-none">
           <button
             onClick={() => setFilter('all')}
-            className={`px-4 py-2 rounded-full font-medium transition-colors shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-full font-semibold transition-colors shrink-0 text-xs sm:text-sm ${
               filter === 'all'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -192,7 +190,7 @@ export default function ReviewsSection() {
           </button>
           <button
             onClick={() => setFilter('rct')}
-            className={`px-4 py-2 rounded-full font-medium transition-colors shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-full font-semibold transition-colors shrink-0 text-xs sm:text-sm ${
               filter === 'rct'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -202,7 +200,7 @@ export default function ReviewsSection() {
           </button>
           <button
             onClick={() => setFilter('cleaning')}
-            className={`px-4 py-2 rounded-full font-medium transition-colors shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-full font-semibold transition-colors shrink-0 text-xs sm:text-sm ${
               filter === 'cleaning'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -212,7 +210,7 @@ export default function ReviewsSection() {
           </button>
           <button
             onClick={() => setFilter('extraction')}
-            className={`px-4 py-2 rounded-full font-medium transition-colors shrink-0 ${
+            className={`px-3.5 py-1.5 rounded-full font-semibold transition-colors shrink-0 text-xs sm:text-sm ${
               filter === 'extraction'
                 ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -223,32 +221,32 @@ export default function ReviewsSection() {
         </div>
 
         {/* Reviews Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {filteredReviews.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-slate-200/80 rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+              className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"
             >
               <div>
                 {/* Review Header: User info, Google badge, Rating */}
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="flex items-center gap-3">
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-2.5">
                     <div
-                      className={`w-11 h-11 rounded-full ${item.avatarBg || 'bg-blue-600'} text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm`}
+                      className={`w-10 h-10 rounded-full ${item.avatarBg || 'bg-blue-600'} text-white font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 shadow-sm`}
                     >
                       {item.initials}
                     </div>
                     <div>
-                      <h4 className="font-bold text-slate-900 text-base leading-tight group-hover:text-blue-600 transition-colors">
+                      <h4 className="font-bold text-slate-900 text-sm sm:text-base leading-tight">
                         {item.name}
                       </h4>
-                      <p className="text-xs text-slate-400 mt-0.5">{item.date}</p>
+                      <p className="text-[11px] text-slate-400 mt-0.5">{item.date}</p>
                     </div>
                   </div>
 
                   {/* Google Verified Icon */}
-                  <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-1 rounded-full shrink-0">
-                    <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full shrink-0">
+                    <svg className="w-3 h-3" viewBox="0 0 24 24">
                       <path
                         fill="#4285F4"
                         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -271,30 +269,30 @@ export default function ReviewsSection() {
                 </div>
 
                 {/* Stars */}
-                <div className="flex items-center gap-1 mb-3">
+                <div className="flex items-center gap-1 mb-2.5">
                   {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ))}
-                  <span className="text-xs font-semibold text-slate-700 ml-1.5">5.0</span>
+                  <span className="text-[11px] font-bold text-slate-700 ml-1">5.0</span>
                 </div>
 
                 {/* Treatment Badge */}
-                <div className="mb-4">
-                  <span className="inline-block text-[11px] font-semibold tracking-wide text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-0.5 rounded-full">
+                <div className="mb-3">
+                  <span className="inline-block text-[10px] sm:text-[11px] font-semibold tracking-wide text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
                     {item.treatment}
                   </span>
                 </div>
 
                 {/* Quote Text */}
-                <p className="text-slate-600 text-sm leading-relaxed relative">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   &ldquo;{item.review}&rdquo;
                 </p>
               </div>
 
               {/* Bottom Verification Note */}
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                <span className="flex items-center gap-1 text-emerald-600 font-medium">
-                  <CheckCircle className="w-3.5 h-3.5" />
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+                  <CheckCircle className="w-3 h-3" />
                   Verified Patient
                 </span>
                 <span>Khargapur, Lucknow</span>
@@ -304,32 +302,32 @@ export default function ReviewsSection() {
         </div>
 
         {/* Action Footer linking to Google Profile */}
-        <div className="mt-14 p-8 rounded-3xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="text-center sm:text-left">
-            <h4 className="text-lg font-bold text-slate-900">
+            <h4 className="text-base sm:text-lg font-bold text-slate-900">
               Have you visited Vallabh Dental Care recently?
             </h4>
-            <p className="text-sm text-slate-600 mt-1">
-              Your honest feedback helps our community in Gomti Nagar discover trusted, pain-free dental care.
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+              Your honest feedback helps our Gomti Nagar community discover trusted, pain-free dental care.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 shrink-0 w-full sm:w-auto">
             <a
               href={GOOGLE_WRITE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md shadow-blue-100 transition-all hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-full shadow-md shadow-blue-200 transition-all"
             >
-              <Star className="w-4 h-4 fill-white" />
+              <Star className="w-3.5 h-3.5 fill-white" />
               Write a Google Review
             </a>
             <a
               href={GOOGLE_MAPS_SEARCH_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-full transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-full transition-all"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-3.5 h-3.5" />
               View on Google Maps
             </a>
           </div>

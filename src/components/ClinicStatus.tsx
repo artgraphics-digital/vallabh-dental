@@ -1,17 +1,17 @@
 'use client';
 
 import { Clock } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+
+const emptySubscribe = () => () => {};
 
 export default function ClinicStatus() {
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [isOpen, setIsOpen] = useState(false);
-  const [statusTitle, setStatusTitle] = useState('Loading...');
-  const [statusSubtitle, setStatusSubtitle] = useState('');
-  const [mounted, setMounted] = useState(false);
+  const [statusTitle, setStatusTitle] = useState('Open Today');
+  const [statusSubtitle, setStatusSubtitle] = useState('4:30 PM - 8:00 PM');
 
   useEffect(() => {
-    setMounted(true);
-    
     const updateStatus = () => {
       const now = new Date();
       const day = now.getDay(); // 0 is Sunday, 1 is Monday, ..., 6 is Saturday
@@ -54,7 +54,7 @@ export default function ClinicStatus() {
         } else {
           title = 'Closed Now';
           if (day === 4) {
-            subtitle = 'Closed Friday • Opens Sat at 4:30 PM';
+            subtitle = 'Closed Fri • Opens Sat 4:30 PM';
           } else if (day === 6) {
             subtitle = 'Opens Sun at 11:00 AM';
           }
@@ -67,33 +67,28 @@ export default function ClinicStatus() {
     };
 
     updateStatus();
-    const interval = setInterval(updateStatus, 60000); // Check every minute
+    const interval = setInterval(updateStatus, 60000);
     return () => clearInterval(interval);
   }, []);
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center animate-pulse">
-          <Clock className="w-5 h-5 text-slate-400" />
-        </div>
-        <div>
-          <div className="h-5 w-24 bg-slate-200 rounded mb-1 animate-pulse"></div>
-          <div className="h-4 w-32 bg-slate-100 rounded animate-pulse"></div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex items-center gap-2">
-      <div className={`w-10 h-10 rounded-full flex items-center justify-center ${isOpen ? 'bg-green-50' : 'bg-slate-100'}`}>
-        <Clock className={`w-5 h-5 ${isOpen ? 'text-green-600' : 'text-slate-500'}`} />
+    <div className="flex items-center gap-2.5 min-w-[130px]">
+      <div 
+        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
+          mounted && isOpen 
+            ? 'bg-emerald-50 text-emerald-600 border-emerald-200/80' 
+            : 'bg-slate-100 text-slate-500 border-slate-200/60'
+        }`}
+      >
+        <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
       </div>
-      <div>
-        <p className="font-semibold text-slate-900">{statusTitle}</p>
-        <p className="text-sm text-slate-500">{statusSubtitle}</p>
+      <div className="min-w-0">
+        <p className="font-bold text-xs sm:text-sm text-slate-900 leading-tight truncate">
+          {statusTitle}
+        </p>
+        <p className="text-[11px] sm:text-xs text-slate-500 truncate">
+          {statusSubtitle}
+        </p>
       </div>
     </div>
   );

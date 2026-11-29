@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -8,17 +8,21 @@ import {
   Menu, 
   X, 
   ChevronRight,
-  MessageCircle
+  MessageCircle,
+  ShieldCheck,
+  Clock
 } from 'lucide-react';
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-  // Close mobile drawer on route change
-  useEffect(() => {
+  // Close mobile drawer on route change (React 19 pattern without effect)
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setMobileMenuOpen(false);
@@ -39,6 +43,7 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'Treatments', href: '/treatments' },
     { name: 'About Doctor', href: '/#about' },
+    { name: 'Why Us', href: '/#why-us' },
     { name: 'Reviews', href: '/#reviews' },
     { name: 'Contact', href: '/#contact' },
   ];
@@ -46,28 +51,34 @@ export default function Header() {
   const whatsappUrl = "https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Vallabh%20Dental%20Care.";
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all">
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
         {/* Brand with official logo */}
-        <Link href="/" className="flex items-center gap-3.5 group">
-          <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-full overflow-hidden bg-white shadow-sm ring-1 ring-slate-200/80 group-hover:ring-blue-300 transition-all flex items-center justify-center p-0.5">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+          <div className="relative w-10 h-10 sm:w-13 sm:h-13 flex-shrink-0 rounded-full overflow-hidden bg-white shadow-sm ring-1 ring-slate-200/90 group-hover:ring-blue-400 transition-all flex items-center justify-center p-0.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-128.png"
               alt="Vallabh Dental Care Clinic Logo"
-              width={56}
-              height={56}
+              width={52}
+              height={52}
               className="w-full h-full object-contain rounded-full"
               loading="eager"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors leading-tight">
+          <div className="flex flex-col min-w-0 justify-center">
+            <span className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors leading-tight truncate">
               Vallabh Dental Care
             </span>
-            <span className="text-[11px] sm:text-xs font-semibold text-emerald-700 tracking-wide uppercase">
-              Where Hygiene Meets Quality Care
+            {/* Desktop tagline */}
+            <span className="hidden sm:inline-block text-[11px] sm:text-xs font-semibold text-emerald-700 tracking-wide">
+              Where 100% Sterilization Meets Painless Dental Care
+            </span>
+            {/* Mobile compact tagline */}
+            <span className="sm:hidden text-[10px] font-semibold text-emerald-700 tracking-tight flex items-center gap-1">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              100% Sterilized • Gomti Nagar
             </span>
           </div>
         </Link>
@@ -85,7 +96,7 @@ export default function Header() {
                 onClick={(e) => handleAnchorClick(e, item.href)}
                 className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                   isActive
-                    ? 'text-blue-600 bg-blue-50/60'
+                    ? 'text-blue-600 bg-blue-50/70'
                     : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50'
                 }`}
               >
@@ -95,7 +106,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Action Buttons */}
+        {/* Desktop Action Buttons */}
         <div className="hidden md:flex items-center gap-3">
           <a
             href={whatsappUrl}
@@ -116,45 +127,42 @@ export default function Header() {
           </a>
         </div>
 
-        {/* Mobile Header Actions */}
-        <div className="flex md:hidden items-center gap-2">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book on WhatsApp"
-            className="p-2 text-white bg-emerald-600 rounded-full shadow-sm active:bg-emerald-700"
-          >
-            <MessageCircle className="w-4 h-4" />
-          </a>
+        {/* Mobile Header Actions (Clean 2-button layout: Quick Call + Hamburger) */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
           <a
             href="tel:+919236163027"
-            aria-label="Call Clinic"
-            className="p-2 text-white bg-blue-600 rounded-full shadow-sm active:bg-blue-700"
+            aria-label="Call Vallabh Dental Care"
+            className="w-9 h-9 rounded-full bg-blue-50 active:bg-blue-100 text-blue-600 border border-blue-200/80 flex items-center justify-center transition-transform active:scale-95"
           >
             <PhoneCall className="w-4 h-4" />
           </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-600 hover:text-slate-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            aria-label="Toggle menu"
+            className="w-9 h-9 rounded-full bg-slate-100 active:bg-slate-200 text-slate-700 flex items-center justify-center transition-transform active:scale-95"
+            aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white/98 backdrop-blur-md px-4 pt-3 pb-6 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden border-t border-slate-100 bg-white/98 backdrop-blur-xl px-4 pt-3 pb-6 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
+          {/* Hygiene Banner inside mobile menu */}
+          <div className="mb-3 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center gap-2 text-xs font-semibold text-emerald-800">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Where 100% Sterilization Meets Painless Care</span>
+          </div>
+
           <nav className="flex flex-col space-y-1">
             {navLinks.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleAnchorClick(e, item.href)}
-                className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50/70 hover:text-blue-600 transition-colors"
               >
                 {item.name}
                 <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -162,19 +170,25 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+          {/* Quick Clinic Timings Chip */}
+          <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-2">
+            <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+            <span>Mon–Thu, Sat: 4:30–8:00 PM | Sun: 11:00 AM–2:00 PM</span>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm text-center transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-600/20 text-center transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               Book on WhatsApp
             </a>
             <a
               href="tel:+919236163027"
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm text-center transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-sm font-semibold border border-blue-200 text-center transition-colors"
             >
               <PhoneCall className="w-4 h-4" />
               Call +91 92361 63027

@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
-  Stethoscope, 
   MapPin, 
   Phone, 
   Mail, 
@@ -63,34 +62,34 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800/80 mt-auto selection:bg-blue-600 selection:text-white">
+    <footer className="bg-slate-950 text-slate-300 pt-10 sm:pt-16 pb-8 border-t border-slate-800/80 mt-auto selection:bg-blue-600 selection:text-white">
       {/* Top Highlight Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-blue-900/40 border border-blue-500/20 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-sm shadow-xl">
-          <div className="flex items-center gap-4 text-center md:text-left">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
-              <Sparkles className="w-6 h-6" />
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 mb-8 sm:mb-12">
+        <div className="bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-blue-900/40 border border-blue-500/20 rounded-2xl p-4 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 backdrop-blur-sm shadow-xl">
+          <div className="flex items-center gap-3.5 text-center md:text-left">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 border border-blue-400/30">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">Need a dental consultation or emergency visit?</h3>
-              <p className="text-sm text-slate-400 mt-1">Book an appointment with Dr. Medha Upadhyay at Gomti Nagar.</p>
+              <h3 className="text-base sm:text-xl font-bold text-white tracking-tight">Need a dental consultation or emergency visit?</h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-0.5">Where 100% Sterilization Meets Painless Dental Care.</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0 w-full md:w-auto">
             <a
               href="tel:+919236163027"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white font-medium text-sm border border-slate-700 transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white font-medium text-xs sm:text-sm border border-slate-700 transition-all hover:scale-105"
             >
-              <Phone className="w-4 h-4 text-blue-400" />
-              092361 63027
+              <Phone className="w-3.5 h-3.5 text-blue-400" />
+              +91 92361 63027
             </a>
             <a
               href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Vallabh%20Dental%20Care."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/50 transition-all hover:scale-105"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-950/50 transition-all hover:scale-105"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-3.5 h-3.5" />
               WhatsApp Us
             </a>
           </div>
@@ -98,25 +97,25 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-800">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-10 border-b border-slate-800">
           
           {/* Column 1: Clinic Brand & Overview (4 cols) */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3.5 group">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden bg-white shadow-md ring-1 ring-white/20 p-0.5 flex items-center justify-center shrink-0">
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3 group">
+              <div className="relative w-11 h-11 rounded-full overflow-hidden bg-white shadow-md ring-1 ring-white/20 p-0.5 flex items-center justify-center shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo.png"
+                  src="/logo-128.png"
                   alt="Vallabh Dental Care Clinic Logo"
-                  width={48}
-                  height={48}
+                  width={44}
+                  height={44}
                   className="w-full h-full object-contain rounded-full"
                 />
               </div>
               <div>
-                <span className="text-2xl font-bold text-white tracking-tight block leading-tight">Vallabh Dental Care</span>
-                <span className="text-xs text-blue-400 font-medium tracking-wider uppercase">Advanced Dental Clinic</span>
+                <span className="text-xl sm:text-2xl font-bold text-white tracking-tight block leading-tight">Vallabh Dental Care</span>
+                <span className="text-[11px] text-emerald-400 font-semibold tracking-wider uppercase">100% Sterilized Clinic</span>
               </div>
             </Link>
 
@@ -126,7 +125,7 @@ export default function Footer() {
 
             <div className="pt-2 space-y-3">
               <a
-                href="https://maps.app.goo.gl/x1gic12uMWh2KBsg9"
+                href="https://www.google.com/maps/search/?api=1&query=Vallabh+Dental+Care,+152/6,+Geeta+Puri,+Sector+6,+Khargapur,+Gomti+Nagar,+Lucknow"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 text-sm text-slate-300 hover:text-white transition-colors group"
