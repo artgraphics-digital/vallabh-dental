@@ -82,7 +82,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased overflow-x-clip max-w-full">
+      <body 
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-white text-slate-900 antialiased overflow-x-clip max-w-full"
+      >
         <Header />
         {children}
         <Footer />

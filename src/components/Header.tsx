@@ -55,24 +55,24 @@ export default function Header() {
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
         {/* Brand with official logo */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
-          <div className="relative w-10 h-10 sm:w-13 sm:h-13 flex-shrink-0 rounded-full overflow-hidden bg-white shadow-sm ring-1 ring-slate-200/90 group-hover:ring-blue-400 transition-all flex items-center justify-center p-0.5">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+          <div className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 flex-shrink-0 rounded-full overflow-hidden bg-white shadow-sm ring-1 ring-slate-200/90 group-hover:ring-blue-400 transition-all flex items-center justify-center p-0.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-128.png"
               alt="Vallabh Dental Care Clinic Logo"
-              width={52}
-              height={52}
+              width={48}
+              height={48}
               className="w-full h-full object-contain rounded-full"
               loading="eager"
             />
           </div>
-          <div className="flex flex-col min-w-0 justify-center">
-            <span className="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors leading-tight truncate">
+          <div className="flex flex-col justify-center max-w-[170px] sm:max-w-[195px] lg:max-w-[230px]">
+            <span className="text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 group-hover:text-blue-700 transition-colors leading-tight truncate">
               Vallabh Dental Care
             </span>
-            {/* Desktop tagline */}
-            <span className="hidden sm:inline-block text-[11px] sm:text-xs font-semibold text-emerald-700 tracking-wide">
+            {/* Desktop / Tablet tagline - constrained strictly to name width, max 2 lines */}
+            <span className="hidden sm:block text-[10px] lg:text-[11px] font-semibold text-emerald-700 leading-tight line-clamp-2 mt-0.5">
               Where 100% Sterilization Meets Painless Dental Care
             </span>
             {/* Mobile compact tagline */}
@@ -83,8 +83,8 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Desktop / Tablet Nav Links (Strictly single line) */}
+        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-2">
           {navLinks.map((item) => {
             const isTreatments = item.href === '/treatments';
             const isActive = isTreatments ? pathname === '/treatments' : pathname === '/' && item.href === '/';
@@ -94,7 +94,7 @@ export default function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleAnchorClick(e, item.href)}
-                className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+                className={`px-2 py-1.5 lg:px-2.5 lg:py-2 xl:px-3 text-xs lg:text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-blue-600 bg-blue-50/70'
                     : 'text-slate-600 hover:text-blue-600 hover:bg-slate-50'
@@ -106,23 +106,23 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Desktop Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Desktop / Tablet Action Buttons */}
+        <div className="hidden md:flex items-center gap-2 lg:gap-3 shrink-0">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 active:bg-emerald-700 border border-emerald-200/80 hover:border-emerald-600 rounded-full shadow-sm transition-all duration-200 hover:-translate-y-0.5"
+            className="group/wa inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 active:bg-emerald-700 border border-emerald-200/80 hover:border-emerald-600 rounded-full shadow-sm whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-600 group-hover:text-white transition-colors" />
-            <span>Book on WhatsApp</span>
+            <MessageCircle className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-emerald-600 group-hover/wa:text-white transition-colors" />
+            <span><span className="hidden xl:inline">Book on </span>WhatsApp</span>
           </a>
 
           <a
             href="tel:+919236163027"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-full shadow-sm shadow-blue-200 transition-all duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-3.5 lg:px-5 py-2 lg:py-2.5 text-xs lg:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-full shadow-sm shadow-blue-200 whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5"
           >
-            <PhoneCall className="w-4 h-4" />
+            <PhoneCall className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             <span>Call Now</span>
           </a>
         </div>
