@@ -67,7 +67,6 @@ export const metadata: Metadata = {
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
     ],
     shortcut: "/favicon-192x192.png",
     apple: [
@@ -83,13 +82,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        {/* Google Favicon Guidelines: Explicit 48px multiple favicons for SERP extraction */}
-        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-        <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-        <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192x192.png" />
-      </head>
       <body className="min-h-screen flex flex-col bg-white text-slate-900 antialiased overflow-x-clip max-w-full">
         <Header />
         {children}
