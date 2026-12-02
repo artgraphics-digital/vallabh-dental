@@ -111,7 +111,7 @@ export default function Header() {
           <a
             href={whatsappUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="nofollow noopener noreferrer"
             className="group/wa inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm font-semibold text-emerald-700 hover:text-white bg-emerald-50 hover:bg-emerald-600 active:bg-emerald-700 border border-emerald-200/80 hover:border-emerald-600 rounded-full shadow-sm whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5"
           >
             <MessageCircle className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-emerald-600 group-hover/wa:text-white transition-colors" />
@@ -180,7 +180,7 @@ export default function Header() {
             <a
               href={whatsappUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-600/20 text-center transition-colors"
             >
               <MessageCircle className="w-4 h-4" />

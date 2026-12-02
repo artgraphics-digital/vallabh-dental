@@ -111,8 +111,8 @@ export default function Home() {
             "closes": "00:00"
           }
         ],
-        "employee": {
-          "@type": ["Person", "Dentist"],
+        "founder": {
+          "@type": "Person",
           "name": "Dr. Medha Upadhyay",
           "jobTitle": "Chief Dental Surgeon & Prosthodontist",
           "medicalSpecialty": "Prosthodontics",
@@ -260,7 +260,7 @@ export default function Home() {
                 <a
                   href={whatsappUrl}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-full shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all"
                 >
                   <MessageCircle className="w-5 h-5" />
@@ -400,7 +400,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20my%20dental%20concern."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -495,7 +495,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Root%20Canal%20Treatment."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -539,7 +539,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Dental%20Implants."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -583,7 +583,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Teeth%20Cleaning%20and%20Whitening."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -627,7 +627,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Clear%20Aligners."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -671,7 +671,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Tooth%20Extraction."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -715,7 +715,7 @@ export default function Home() {
                 <a
                   href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20Kids%20and%20Family%20Dentistry."
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="nofollow noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -910,7 +910,7 @@ export default function Home() {
                   <a
                     href={whatsappUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />

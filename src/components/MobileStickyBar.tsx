@@ -9,7 +9,7 @@ export default function MobileStickyBar() {
     <a
       href={whatsappUrl}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
       aria-label="Book an appointment slot"
       className="md:hidden fixed bottom-6 right-5 z-50 flex items-center gap-2 px-4 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-bold shadow-xl shadow-emerald-600/40 active:scale-95 transition-all"
     >

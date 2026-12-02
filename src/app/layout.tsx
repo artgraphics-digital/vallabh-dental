@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.vallabhdental.in"),
-  title: "Vallabh Dental Care | Best Dentist in Gomti Nagar, Lucknow | Book Appointment",
+  title: "Vallabh Dental Care | Best Dentist in Gomti Nagar, Lucknow",
   description: "⭐ 5.0 Rated Dental Clinic in Sector 6, Khargapur, Gomti Nagar led by Dr. Medha Upadhyay (MDS). 100% Sterilized & Painless RCT, Implants & Braces. 📲 Book Appointment: +91 92361 63027.",
   keywords: [
     "Dr. Medha Upadhyay",

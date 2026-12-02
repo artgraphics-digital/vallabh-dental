@@ -383,7 +383,7 @@ export default function TreatmentsPage() {
                   <a
                     href={`https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20consult%20regarding%20${encodeURIComponent(treatment.title)}%20at%20Vallabh%20Dental%20Care.`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="nofollow noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
@@ -450,7 +450,7 @@ export default function TreatmentsPage() {
               <a
                 href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20would%20like%20to%20book%20a%20dental%20appointment."
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition-all inline-flex items-center gap-1.5 shadow-sm"
               >
                 <MessageCircle className="w-4 h-4" />

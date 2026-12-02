@@ -67,7 +67,7 @@ export default function FaqSection() {
             <a
               href="https://wa.me/919236163027?text=Hello%20Dr.%20Medha%2C%20I%20have%20a%20question%20regarding%20dental%20treatment%20at%20Vallabh%20Dental%20Care."
               target="_blank"
-              rel="noopener noreferrer"
+              rel="nofollow noopener noreferrer"
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
             >
               <MessageCircle className="w-4 h-4" />
